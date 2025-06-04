@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Home - Thakkaf Nafsak{% endblock %}
+{% block content %}
+    <h2>Ask a New Question</h2>
+    <div class="ask-question-form">
+        <form action="{{ url_for('ask_question') }}" method="POST">
+            <div>
+                <label for="question_title">Question Title:</label>
+                <input type="text" id="question_title" name="question_title" placeholder="Enter your question title here..." required>
+            </div>
+            <div>
+                <label for="question_content">Question Details:</label>
+                <textarea id="question_content" name="question_content" placeholder="Explain your question in detail..." rows="5" required></textarea>
+            </div>
+            <button type="submit">Ask Question</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h2>Latest Questions</h2>
+    <div class="question-list">
+        {% if questions %}
+            {% for question in questions %}
+                <div class="question-item" style="background-color: #fcfcfc; padding: 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #eee;">
+                    <h3><a href="{{ url_for('question_detail', question_id=question.id) }}" style="color: #007bff; text-decoration: none;">{{ question.title }}</a></h3>
+                    <p style="color: #555;">{{ question.content[:150] }}{% if question.content|length > 150 %}...{% endif %}</p>
+                    <div class="meta">
+                        Asked by: {{ question.author.username }} | On: {{ question.date_posted.strftime('%Y-%m-%d %H:%M') }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No questions posted yet. Be the first to ask!</p>
+        {% endif %}
+    </div>
+{% endblock %}

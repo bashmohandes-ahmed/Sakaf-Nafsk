@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Question Details - Thakkaf Nafsak{% endblock %}
+{% block content %}
+    <div class="question-content" style="background-color: #e9f5ff; padding: 20px; border-radius: 8px; border: 1px solid #cce5ff; margin-bottom: 20px;">
+        <h2>{{ question.title }}</h2>
+        <p>{{ question.content }}</p>
+        <div class="meta">
+            Asked by: {{ question_author.username }} | On: {{ question.date_posted.strftime('%Y-%m-%d %H:%M') }}
+        </div>
+    </div>
+
+    <div class="answers-section">
+        <h3>Answers ({{ answers_with_authors|length }})</h3>
+        {% if answers_with_authors %}
+            {% for data in answers_with_authors %}
+                <div class="answer-item" style="background-color: #f9f9f9; padding: 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #eee;">
+                    <p>{{ data.answer.content }}</p>
+                    <div class="meta">
+                        Answered by: <span style="font-weight: bold; color: #007bff;">{{ data.author_username }}</span> | On: {{ data.answer.date_posted.strftime('%Y-%m-%d %H:%M') }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No answers to this question yet. Be the first to answer!</p>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <div class="add-answer-form">
+        <h3>Add Your Answer</h3>
+        <form action="{{ url_for('add_answer', question_id=question.id) }}" method="POST">
+            <div>
+                <label for="answer_content">Your Answer:</label>
+                <textarea id="answer_content" name="answer_content" placeholder="Type your answer here..." rows="4" required></textarea>
+            </div>
+            <button type="submit">Add Answer</button>
+        </form>
+    </div>
+{% endblock %}

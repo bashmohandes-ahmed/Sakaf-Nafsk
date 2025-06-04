@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login - Thakkaf Nafsak{% endblock %}
+{% block content %}
+    <h2>Login</h2>
+    <form action="{{ url_for('login') }}" method="POST">
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('signup') }}">Create new account</a></p>
+{% endblock %}
