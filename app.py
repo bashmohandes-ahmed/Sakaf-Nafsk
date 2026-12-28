@@ -8,7 +8,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import datetime, timezone
 
 # --- App and Database Configuration ---
-app = Flask(__name__)
+# Templates live next to app.py in this repo (no templates/ folder).
+app = Flask(__name__, template_folder='.')
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///site.db')
 app.config['SESSION_COOKIE_HTTPONLY'] = True
