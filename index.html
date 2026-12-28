@@ -22,8 +22,8 @@
     <div class="question-list">
         {% if questions %}
             {% for question in questions %}
-                <div class="question-item" style="background-color: #fcfcfc; padding: 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #eee;">
-                    <h3><a href="{{ url_for('question_detail', question_id=question.id) }}" style="color: #007bff; text-decoration: none;">{{ question.title }}</a></h3>
+                <div class="question-item">
+                    <h3><a href="{{ url_for('question_detail', question_id=question.id) }}">{{ question.title }}</a></h3>
                     <p style="color: #555;">{{ question.content[:150] }}{% if question.content|length > 150 %}...{% endif %}</p>
                     <div class="meta">
                         Asked by: {{ question.author.username }} | On: {{ question.date_posted.strftime('%Y-%m-%d %H:%M') }}

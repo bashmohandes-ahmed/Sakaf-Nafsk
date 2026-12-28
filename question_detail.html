@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Question Details - Thakkaf Nafsak{% endblock %}
 {% block content %}
-    <div class="question-content" style="background-color: #e9f5ff; padding: 20px; border-radius: 8px; border: 1px solid #cce5ff; margin-bottom: 20px;">
+    <div class="question-content">
         <h2>{{ question.title }}</h2>
         <p>{{ question.content }}</p>
         <div class="meta">
@@ -13,10 +13,10 @@
         <h3>Answers ({{ answers_with_authors|length }})</h3>
         {% if answers_with_authors %}
             {% for data in answers_with_authors %}
-                <div class="answer-item" style="background-color: #f9f9f9; padding: 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #eee;">
+                <div class="answer-item">
                     <p>{{ data.answer.content }}</p>
                     <div class="meta">
-                        Answered by: <span style="font-weight: bold; color: #007bff;">{{ data.author_username }}</span> | On: {{ data.answer.date_posted.strftime('%Y-%m-%d %H:%M') }}
+                        Answered by: <strong>{{ data.author_username }}</strong> | On: {{ data.answer.date_posted.strftime('%Y-%m-%d %H:%M') }}
                     </div>
                 </div>
             {% endfor %}

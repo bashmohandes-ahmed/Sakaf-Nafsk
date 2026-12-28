@@ -8,12 +8,12 @@
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
-            background-color: #f4f7f6;
+            background-color: #f3ead9;
             color: #333;
             line-height: 1.6;
         }
         .navbar {
-            background-color: #2c3e50;
+            background-color: #3d2c1e;
             color: white;
             padding: 15px 20px;
             display: flex;
@@ -29,13 +29,13 @@
             transition: color 0.3s ease;
         }
         .navbar a:hover {
-            color: #ecf0f1;
+            color: #f0c987;
         }
         .container {
             max-width: 900px;
             margin: 20px auto;
             padding: 20px;
-            background-color: #fff;
+            background-color: #fdf6e9;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -62,9 +62,9 @@
             border: 1px solid #f5c6cb;
         }
         .flash-messages .info {
-            background-color: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
+            background-color: #f7e3c3;
+            color: #6b4a12;
+            border: 1px solid #e3c88f;
         }
         .flash-messages .warning {
             background-color: #fff3cd;
@@ -72,25 +72,25 @@
             border: 1px solid #ffeeba;
         }
         h1, h2, h3 {
-            color: #34495e;
+            color: #5a3d1e;
         }
         hr {
             border: 0;
             height: 1px;
-            background-color: #eee;
+            background-color: #e5d5b8;
             margin: 30px 0;
         }
         input[type="text"], input[type="email"], input[type="password"], textarea {
             width: calc(100% - 22px);
             padding: 10px;
             margin-bottom: 15px;
-            border: 1px solid #ccc;
+            border: 1px solid #c9b18c;
             border-radius: 4px;
             box-sizing: border-box;
             font-size: 1em;
         }
         button {
-            background-color: #3498db;
+            background-color: #b3541e;
             color: white;
             padding: 10px 20px;
             border: none;
@@ -100,13 +100,13 @@
             transition: background-color 0.3s ease;
         }
         button:hover {
-            background-color: #2980b9;
+            background-color: #93430f;
         }
         p {
             text-align: left;
         }
         a {
-            color: #3498db;
+            color: #a34d16;
             text-decoration: none;
         }
         a:hover {
@@ -114,7 +114,7 @@
         }
         .meta {
             font-size: 0.85em;
-            color: #7f8c8d;
+            color: #7a6a55;
             margin-top: 5px;
             text-align: left;
         }
@@ -126,31 +126,57 @@
         form div {
             margin-bottom: 15px;
         }
+        .question-item, .answer-item {
+            background-color: #fbf1dc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #e5d5b8;
+        }
+        .question-content {
+            background-color: #f7e8cd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e3c88f;
+            margin-bottom: 20px;
+        }
+        .logout-form { display: inline; }
+        .logout-form button {
+            background: none; border: none; padding: 0; margin-left: 20px;
+            color: #fdf6e9; font-weight: bold; font-size: 1em; cursor: pointer;
+        }
+        .logout-form button:hover { color: #f0c987; text-decoration: underline; }
+        :focus-visible { outline: 3px solid #b3541e; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
     </style>
 </head>
 <body>
-    <div class="navbar">
+    <nav class="navbar" aria-label="Main">
         <a href="{{ url_for('home') }}">Thakkaf Nafsak</a>
         <div>
             {% if 'user_id' in session %}
                 <span>Welcome, {{ session['username'] }}!</span>
                 <a href="{{ url_for('ask_question') }}">Ask a Question</a>
-                <a href="{{ url_for('logout') }}">Logout</a>
+                <form class="logout-form" action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit">Logout</button>
+                </form>
             {% else %}
                 <a href="{{ url_for('login') }}">Login</a>
                 <a href="{{ url_for('signup') }}">Sign Up</a>
             {% endif %}
         </div>
-    </div>
+    </nav>
 
-    <ul class="flash-messages">
+    <ul class="flash-messages" aria-live="polite">
         {% for message in get_flashed_messages(with_categories=true) %}
             <li class="{{ message[0] }}">{{ message[1] }}</li>
         {% endfor %}
     </ul>
 
-    <div class="container">
+    <main class="container">
         {% block content %}{% endblock %}
-    </div>
+    </main>
 </body>
 </html>
